@@ -1,0 +1,63 @@
+EdBytes Milestone 3 — Password Hashing Experiment
+Python version: Python 3.14.6
+Starter script: starter/hash-demo.py (unmodified official starter script)
+
+========================================================================
+1. Direct execution of starter/hash-demo.py (Run 1 and Run 2)
+========================================================================
+Command:
+C:\Users\MUKESH\AppData\Local\Python\bin\python.exe starter/hash-demo.py
+
+=== Run 1: python starter/hash-demo.py ===
+Different salts: True
+Different hashes: True
+Correct value: True
+Wrong value: False
+=== Run 2: python starter/hash-demo.py ===
+Different salts: True
+Different hashes: True
+Correct value: True
+Wrong value: False
+
+========================================================================
+2. Detailed runtime observation via runpy on starter/hash-demo.py
+   (Inspecting generated random salts, derived hashes, and boundary cases
+   without modifying starter/hash-demo.py)
+========================================================================
+=== Detailed Observation Run 1 (via runpy on starter/hash-demo.py) ===
+Different salts: True
+Different hashes: True
+Correct value: True
+Wrong value: False
+password: dummy-practice-value
+salt1 (hex, 16 bytes): 99ae5bf41cdfdada77952f9ee2afdb3a
+salt2 (hex, 16 bytes): 4c4411a830e8c8c2f5bf711490f63ba7
+hash a (hex, 32 bytes): 989f50d0bfc34c04c56d8d8a309d8c1cad0a55a929972a58cead0ce14f6439f3
+hash b (hex, 32 bytes): 975684e885b429a18ac027a723e42736ccef0a8a594a7641a1888130c28581b0
+salt1 != salt2: True
+hash a != hash b: True
+Verify correct (b'dummy-practice-value' with salt1): True
+Verify wrong (b'wrong-dummy' with salt1): False
+Boundary empty (b'' with salt1): False
+Boundary case-mismatch (b'Dummy-practice-value' with salt1): False
+=== Detailed Observation Run 2 (via runpy on starter/hash-demo.py) ===
+Different salts: True
+Different hashes: True
+Correct value: True
+Wrong value: False
+password: dummy-practice-value
+salt1 (hex, 16 bytes): a3aae47edee0582ea958e63c9ccfbfa4
+salt2 (hex, 16 bytes): 4a24ac46fd7375b69c4a36c3bdaf16f0
+hash a (hex, 32 bytes): 564b70c0be2b7cbe3257cae2798740ac899f0403d363fe638404e9bc9e312036
+hash b (hex, 32 bytes): 97592dd2f4e7d19ebe3d8a875c02024bca4500a78fa91eb9f75992158d5c4e72
+salt1 != salt2: True
+hash a != hash b: True
+Verify correct (b'dummy-practice-value' with salt1): True
+Verify wrong (b'wrong-dummy' with salt1): False
+Boundary empty (b'' with salt1): False
+Boundary case-mismatch (b'Dummy-practice-value' with salt1): False
+=== Cross-Run Comparison (Run 1 vs Run 2) ===
+Run 1 salt1 != Run 2 salt1: True
+Run 1 salt2 != Run 2 salt2: True
+Run 1 hash a != Run 2 hash a: True
+Run 1 hash b != Run 2 hash b: True
